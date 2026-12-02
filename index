@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afan Stationary - Jaranwala</title>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Arial;margin:0;background:#f0f2f7;color:#222}
+.topbar{background:linear-gradient(90deg,#ffcc00,#ff9d00);text-align:center;padding:6px;font-size:13px;font-weight:700}
+header{background:linear-gradient(135deg,#0b2a6b,#0b5ed7 60%,#00a8ff);color:#fff;padding:22px 15px 26px;text-align:center;border-radius:0 0 24px 24px;box-shadow:0 10px 25px rgba(11,94,215,.25)}
+header h2{margin:0;font-size:28px;letter-spacing:1px}header h2 span{color:#ffcc00}
+header p{margin:6px 0;opacity:.9;font-size:13px}
+.search{margin:-14px 15px 10px;background:#fff;border-radius:16px;padding:6px;display:flex;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.search input{border:none;outline:none;flex:1;padding:12px;font-size:15px}
+.cats{display:flex;overflow:auto;gap:8px;padding:12px 12px 4px}.cats button{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:9px 16px;border-radius:25px;font-weight:600}
+.cats button.active{background:#0b5ed7;color:#fff;border-color:#0b5ed7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#fff;border-radius:18px;padding:10px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.07);position:relative}
+.card img{width:100%;height:125px;object-fit:cover;border-radius:13px;background:#f2f2f2}
+.badge{position:absolute;top:16px;left:10px;background:#ffcc00;font-size:11px;font-weight:800;padding:4px 8px;border-radius:20px}
+.card h4{margin:8px 0 2px;font-size:15px;min-height:38px}
+.card p{margin:0;color:#888;font-size:12px}
+.price{color:#0b5ed7;font-weight:800;font-size:17px;margin:6px 0}.price s{color:#aaa;font-size:12px;font-weight:400}
+.btn{background:linear-gradient(90deg,#25D366,#0fc45a);color:#fff;border:none;padding:10px;width:100%;border-radius:12px;font-weight:700}
+.float{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="topbar">✨ Jaranwala Mein Free Home Delivery - Rs 500 Se Upar Ke Order Par ✨</div>
+<header><h2>AFAN <span>STATIONARY</span></h2><p>Lahore Road, Nawaz Colony, Jazz Office Ke Samne, Jaranwala</p><p>⭐ 4.9 Rating | WhatsApp: 03157426509</p></header>
+<div class="search"><span>🔍</span><input id="search" placeholder="Search Karen... Pen, Copy, Lipstick..." oninput="render()"></div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="list"></div>
+<a class="float" href="https://wa.me/923157426509">💬</a>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBG1aghGmtuZSy5YJ_3W2gN1QXQbqi6Zs",
+  authDomain: "affanstationery.firebaseapp.com",
+  databaseURL: "https://affanstationery-default-rtdb.firebaseio.com",
+  projectId: "affanstationery",
+  storageBucket: "affanstationery.firebasestorage.app",
+  messagingSenderId: "140283405323",
+  appId: "1:140283405323:web:57fd1798165a942880939e",
+  measurementId: "G-B0R7KMDF4P"
+};
+firebase.initializeApp(firebaseConfig);
+let cats=["All","Pens","Pencils & Erasers","Notebooks & Registers","School Supplies","Office Supplies","Art & Craft","Geometry & Maths","Key Chains & Keys","Cosmetics","Files & Folders","Sports & Toys","Gifts & Decoration"];
+let cur="All"; let products=[];
+function renderCats(){document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c==cur?'active':''}" onclick="setCat('${c}')">${c=="All"?"🏠 All":c}</button>`).join("")}
+function setCat(c){cur=c;renderCats();render();}
+function render(){let q=document.getElementById("search").value.toLowerCase();let f=products.filter(p=>(cur=="All"||p.cat==cur)&&p.name.toLowerCase().includes(q));document.getElementById("list").innerHTML=f.map(p=>`<div class="card"><span class="badge">BEST SELLER</span><img src="${p.img||'https://via.placeholder.com/300'}"><h4>${p.name}</h4><p>${p.cat}</p><div class="price">Rs ${p.price} <s>Rs ${Math.round(p.price*1.2)}</s></div><button class="btn" onclick="order('${p.name}',${p.price})">🛒 Order Karen</button></div>`).join("")||"<p style='grid-column:1/3;text-align:center;padding:20px'>Abhi koi product nahi hai</p>"}
+function order(n,pr){window.open(`https://wa.me/923157426509?text=${encodeURIComponent("Assalam o Alaikum! Mujhe order karna hai: "+n+" - Rs "+pr)}`)}
+firebase.database().ref("products").on("value",s=>{products=[];s.forEach(ch=>{let v=ch.val();v.key=ch.key;products.push(v)});render();});
+renderCats();
+</script>
+</body>
+</html>
