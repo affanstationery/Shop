@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - Afan Stationary</title>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<style>
+body{font-family:'Segoe UI',Arial;padding:15px;background:linear-gradient(180deg,#0b2a6b,#f0f2f7 380px);min-height:100vh;margin:0}
+.box{background:#fff;padding:20px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.12);max-width:500px;margin:20px auto}
+h2{text-align:center;color:#0b5ed7}input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:12px;outline:none;font-size:15px}
+button{padding:13px;width:100%;background:linear-gradient(90deg,#0b5ed7,#00a8ff);color:#fff;border:none;border-radius:12px;font-weight:700;margin-top:8px}
+.card{background:#f8faff;padding:12px;border-radius:14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+.del{background:#ff3b30!important;width:auto!important;padding:8px 14px!important}
+</style>
+</head>
+<body>
+<div class="box" id="login"><h2>👑 AFAN ADMIN</h2><p style="text-align:center;color:#888">Sirf Admin Ke Liye</p><input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password"><button onclick="login()">Login Karen</button><p style="text-align:center;font-size:12px;color:#999">Username: admin | Password: afan123</p></div>
+<div class="box" id="panel" style="display:none"><h2>✨ Naya Product Add Karen</h2><input id="name" placeholder="Product Ka Naam - Jese Lipstick"><select id="cat"><option>Pens</option><option>Pencils & Erasers</option><option>Notebooks & Registers</option><option>School Supplies</option><option>Office Supplies</option><option>Art & Craft</option><option>Geometry & Maths</option><option>Key Chains & Keys</option><option>Cosmetics</option><option>Files & Folders</option><option>Sports & Toys</option><option>Gifts & Decoration</option></select><input id="price" type="number" placeholder="Price - Jese 250"><input id="img" placeholder="Photo Ka Link"><button onclick="add()">+ Product Add Karen</button><hr><h3>🔑 Password Change</h3><input id="newpass" placeholder="Naya Password"><button onclick="changePass()">Password Change Karen</button><h3>📦 Aap Ke Products</h3><div id="plist"></div></div>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBG1aghGmtuZSy5YJ_3W2gN1QXQbqi6Zs",
+  authDomain: "affanstationery.firebaseapp.com",
+  databaseURL: "https://affanstationery-default-rtdb.firebaseio.com",
+  projectId: "affanstationery",
+  storageBucket: "affanstationery.firebasestorage.app",
+  messagingSenderId: "140283405323",
+  appId: "1:140283405323:web:57fd1798165a942880939e",
+  measurementId: "G-B0R7KMDF4P"
+};
+firebase.initializeApp(firebaseConfig);
+let db=firebase.database().ref("products");
+let savedPass=localStorage.getItem("afan_pass")||"afan123";
+function login(){if(document.getElementById("u").value=="admin" && document.getElementById("p").value==savedPass){document.getElementById("login").style.display="none";document.getElementById("panel").style.display="block";show();}else{alert("Ghalat Username ya Password!")}}
+function add(){db.push({name:document.getElementById("name").value,cat:document.getElementById("cat").value,price:document.getElementById("price").value,img:document.getElementById("img").value});alert("Product Add Ho Gaya!");document.getElementById("name").value="";document.getElementById("price").value="";}
+function del(k){if(confirm("Delete karna hai?"))db.child(k).remove();}
+function changePass(){let n=document.getElementById("newpass").value;if(n.length<4){alert("Kam se kam 4 harf likhen");return}localStorage.setItem("afan_pass",n);alert("Password Change Ho Gaya: "+n)}
+function show(){db.on("value",s=>{let h="";s.forEach(ch=>{let v=ch.val();h+=`<div class="card"><span><b>${v.name}</b><br><small>${v.cat} - Rs ${v.price}</small></span><button class="del" onclick="del('${ch.key}')">Delete</button></div>`});document.getElementById("plist").innerHTML=h;})}
+</script>
+</body>
+</html>
