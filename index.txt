@@ -1,0 +1,15 @@
+﻿<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Afan Stationary - Jaranwala</title><style>body{font-family:Arial;margin:0;background:#f5f5f5}header{background:#0b5ed7;color:#fff;padding:15px;text-align:center}header p{margin:5px 0;font-size:13px}.cats{display:flex;overflow:auto;gap:8px;padding:10px;background:#fff;position:sticky;top:0}.cats button{white-space:nowrap;border:1px solid #0b5ed7;background:#fff;color:#0b5ed7;padding:8px 14px;border-radius:20px}.cats button.active{background:#0b5ed7;color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}.card{background:#fff;border-radius:12px;padding:10px;text-align:center}.card img{width:100%;height:110px;object-fit:cover;border-radius:8px;background:#eee}.price{color:#0b5ed7;font-weight:bold}.btn{background:#25D366;color:#fff;border:none;padding:8px;width:100%;border-radius:8px;margin-top:6px}</style></head><body>
+<header><h2>Afan Stationary</h2><p>Lahore Road, Nawaz Colony, Jazz Office Ke Samne, Jaranwala</p><p>WhatsApp: 03157426509</p></header>
+<div class="cats" id="cats"></div>
+<div class="grid" id="list"></div>
+<script>
+let cats=["All","Pens","Pencils & Erasers","Notebooks & Registers","School Supplies","Office Supplies","Art & Craft","Geometry & Maths","Bags","Books & Guides","Files & Folders"];
+let cur="All";
+let products=JSON.parse(localStorage.getItem("afan_products")||"[]");
+if(products.length==0){products=[{name:"Demo - Copy",cat:"Notebooks & Registers",price:120,img:""},{name:"Demo - Pen",cat:"Pens",price:50,img:""}];}
+function renderCats(){document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c==cur?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("")}
+function setCat(c){cur=c;renderCats();render();}
+function render(){let f=products.filter(p=>cur=="All"||p.cat==cur);document.getElementById("list").innerHTML=f.map(p=>`<div class="card"><img src="${p.img||'https://via.placeholder.com/300'}"><h4>${p.name}</h4><p>${p.cat}</p><div class="price">Rs ${p.price}</div><button class="btn" onclick="order('${p.name}',${p.price})">WhatsApp Par Order Karen</button></div>`).join("")||"<p style='grid-column:1/3;text-align:center'>Abhi koi product nahi hai</p>"}
+function order(n,pr){window.open(`https://wa.me/923157426509?text=${encodeURIComponent("Assalam o Alaikum! Mujhe order karna hai: "+n+" - Rs "+pr)}`)}
+renderCats();render();
+</script></body></html>
