@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afan Stationary - Jaranwala</title>
+<style>
+body{font-family:Arial;margin:0;background:#fff8e1}
+header{background:#ff6d00;color:white;padding:15px;text-align:center}
+header h1{margin:0} header p{margin:5px}
+.search{padding:10px} .search input{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+.cat{display:flex;gap:10px;overflow:auto;padding:0 10px}
+.cat button{padding:8px 15px;border-radius:20px;border:none;background:#ffe0b2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:white;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 5px #ddd}
+.card img{width:100%;height:110px;object-fit:cover;border-radius:10px}
+.price{color:#e65100;font-weight:bold}
+.btn{background:#25D366;color:white;border:none;padding:8px;width:100%;border-radius:8px;margin-top:5px}
+.admin{background:#333;color:white;padding:15px;margin:10px;border-radius:10px}
+.admin input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:none}
+.loc{background:white;padding:12px;margin:10px;border-radius:10px;text-align:center}
+</style>
+</head>
+<body>
+
+
+<header>
+<h1>✏️ Afan Stationary</h1>
+<p>📍 Lahore Road, Nawaz Colony, Jazz Office Ke Samne, Jaranwala</p>
+<p>📞 WhatsApp: 03157426509</p>
+<a href="https://wa.me/923157426509" style="background:white;color:#ff6d00;padding:8px 15px;border-radius:20px;display:inline-block;margin-top:8px;text-decoration:none;font-weight:bold">WhatsApp Par Rabta Karen</a>
+</header>
+
+
+<div class="loc">
+<b>🛵 Delivery Sirf Jaranwala Me</b><br>
+Lahore Road - Nawaz Colony - Jazz Office Ke Samne
+</div>
+
+
+<div class="search"><input id="search" placeholder="Kya chahiye? Copy, Pen, Bag..." onkeyup="filter()"></div>
+<div class="cat">
+<button onclick="showAll()">Sab</button>
+<button onclick="filterCat('Copy')">Copy</button>
+<button onclick="filterCat('Pen')">Pen</button>
+<button onclick="filterCat('Bag')">Bag</button>
+<button onclick="filterCat('Color')">Color</button>
+</div>
+
+
+<div class="grid" id="products"></div>
+
+
+<div class="admin">
+<h3>🔐 Admin Panel - Product Add Karen</h3>
+<input id="pname" placeholder="Product Ka Naam - Maslan Copy">
+<input id="pprice" placeholder="Price - Maslan 150" type="number">
+<input id="pcat" placeholder="Category - Copy / Pen / Bag">
+<input id="pimg" placeholder="Photo Ka Link">
+<button class="btn" style="background:#ff6d00" onclick="addProduct()">+ Product Add Karen</button>
+<p style="font-size:12px">Afan Stationary - Lahore Road, Jaranwala</p>
+</div>
+
+
+<script>
+let products = [
+{name:"Urdu Copy", price:150, cat:"Copy", img:"https://via.placeholder.com/200?text=Copy"},
+{name:"English Copy", price:180, cat:"Copy", img:"https://via.placeholder.com/200?text=Copy"},
+{name:"Ball Pen Blue", price:50, cat:"Pen", img:"https://via.placeholder.com/200?text=Pen"},
+{name:"School Bag", price:1500, cat:"Bag", img:"https://via.placeholder.com/200?text=Bag"},
+{name:"Color Box 12", price:350, cat:"Color", img:"https://via.placeholder.com/200?text=Color"},
+{name:"Register", price:250, cat:"Copy", img:"https://via.placeholder.com/200?text=Register"},
+];
+function render(list){
+let h="";
+list.forEach(p=>{
+h+=`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>${p.cat}</p><p class="price">Rs ${p.price}</p><button class="btn" onclick="order('${p.name}',${p.price})">WhatsApp Par Order Karen</button></div>`
+});
+document.getElementById("products").innerHTML=h;
+}
+function order(name,price){
+let msg = "Assalam-o-Alaikum! Mujhe "+name+" chahiye. Price Rs "+price+" - Mera Address Jaranwala me hai. Dukan: Lahore Road, Nawaz Colony, Jazz Office Ke Samne";
+window.open("https://wa.me/923157426509?text="+encodeURIComponent(msg));
+}
+function filter(){
+let v=document.getElementById("search").value.toLowerCase();
+render(products.filter(p=>p.name.toLowerCase().includes(v)));
+}
+function filterCat(c){ render(products.filter(p=>p.cat==c)); }
+function showAll(){ render(products); }
+function addProduct(){
+let n=document.getElementById("pname").value;
+let pr=document.getElementById("pprice").value;
+let c=document.getElementById("pcat").value;
+let im=document.getElementById("pimg").value || "https://via.placeholder.com/200?text="+n;
+if(n && pr){ products.push({name:n,price:pr,cat:c,img:im}); render(products); alert("Product Add Ho Gaya!"); }
+else alert("Naam aur Price likhen");
+}
+render(products);
+</script>
+</body>
+</html>
